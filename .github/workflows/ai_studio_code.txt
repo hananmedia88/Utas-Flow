@@ -1,0 +1,14 @@
+name: UtasFlow Autopilot Cron
+on:
+  schedule:
+    - cron: '*/5 * * * *'
+  workflow_dispatch:
+
+jobs:
+  trigger-autopilot:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Jalankan Tick Server UtasFlow
+        run: |
+          curl -fsS -X POST "${{ secrets.UTASFLOW_CRON_URL }}" \
+            -H "Authorization: Bearer ${{ secrets.UTASFLOW_CRON_KEY }}"
